@@ -1,6 +1,6 @@
 - [Home](Home)
 - Configuration
-  - [Consul](Configuration/Consul)
+  - [Consul](Consul Configuration)
   - DNS
   - EC2
   - etcd
