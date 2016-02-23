@@ -1,8 +1,8 @@
-[Home](Home.md)
-Configuration
+- [Home](Home.md)
+- Configuration
   - [Consul](Configuration/Consul.md)
   - DNS
   - EC2
-  - etc
+  - etcd
 - [Development](Development-Environment.md)
 - Roadmap
