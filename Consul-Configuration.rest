@@ -1,3 +1,5 @@
+Settings
+--------
 The following settings apply to the consul backend only.
 
 **Consul URL Scheme**
@@ -117,3 +119,17 @@ know that RabbitMQ is alive an healthy.
 +----------------------+-------------------------+
 | Default Value        | ``30``                  |
 +----------------------+-------------------------+
+
+Example rabbitmq.config
+-----------------------
+.. code-block:: erlang
+
+    [{autocluster,
+      [
+        {consul_host, "localhost"},
+        {consul_port, 8500},
+        {consul_acl, "example-acl-token"},
+        {consul_service, "rabbitmq-test"},
+        {cluster_name, "test"}
+      ]}
+    ].
