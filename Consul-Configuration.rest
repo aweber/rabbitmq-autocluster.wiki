@@ -1,6 +1,3 @@
-Consul Configuration
---------------------
-
 The following settings apply to the consul backend only.
 
 **Consul URL Scheme**
