@@ -1,8 +1,8 @@
 - [Home](Home)
-- Configuration
+- [Configuration](Configuration)
   - [Consul](Consul Configuration)
-  - DNS
-  - EC2
-  - etcd
+  - [DNS](DNS Configuration)
+  - [EC2](EC2 Configuration)
+  - [etcd](etcd Configuration)
 - [Development](Development-Environment)
 - Roadmap
