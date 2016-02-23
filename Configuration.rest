@@ -1,0 +1,63 @@
+General Settings
+^^^^^^^^^^^^^^^^
+The following settings apply to the general configuration of the plugin:
+
+**Backend Type**
+
+Which type of service discovery backend to use. One of ``consul``, ``etcd``, or ``dns``.
+
++----------------------+------------------------+
+| Environment Variable | ``AUTOCLUSTER_TYPE``   |
++----------------------+------------------------+
+| Setting Key          | ``backend``            |
++----------------------+------------------------+
+| Data type            | ``atom``               |
++----------------------+------------------------+
+| Default Value        | ``consul``             |
++----------------------+------------------------+
+
+**Long name Support**
+
+When set to ``true`` this will cause RabbitMQ and the autocluster plugin to use fully
+qualified names to identify nodes.
+
++----------------------+---------------------------+
+| Environment Variable | ``RABBITMQ_USE_LONGNAME`` |
++----------------------+---------------------------+
+| Setting Key          | ``longname``              |
++----------------------+---------------------------+
+| Data type            | ``bool``                  |
++----------------------+---------------------------+
+| Default Value        | ``false``                 |
++----------------------+---------------------------+
+
+**RabbitMQ Cluster Name**
+
+A RabbitMQ cluster name to restrict the cluster membership to (optional). This only
+works with the Consul and etcd backends*
+
++----------------------+-------------------------+
+| Environment Variable | ``CLUSTER_NAME``        |
++----------------------+-------------------------+
+| Setting Key          | ``cluster_name``        |
++----------------------+-------------------------+
+| Data type            | ``list``                |
++----------------------+-------------------------+
+| Default Value        | null                    |
++----------------------+-------------------------+
+
+Logging
+^^^^^^^
+autocluster will register itself as a configured logger with RabbitMQ if no log
+configuration for it exists. To configure logging for the plugin, you add it to
+the ``rabbit`` ``log_levels`` configuration like so:
+
+.. code-block:: erlang
+
+    [{rabbit, [
+      {log_levels, [{autocluster, debug}, {connection, info}]}
+    ]}].
+
+Valid log levels are ``debug``, ``info``, ``warning``, and ``error``. For more
+information on configuring RabbitMQ logging, reference the ``log_levels`` key
+in the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html>`_.
