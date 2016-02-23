@@ -1,0 +1,16 @@
+The following setting applies only to the DNS backend:
+
+**DNS Hostname**
+
+The FQDN to use when the backend type is ``dns`` for looking up the RabbitMQ nodes to cluster
+via a DNS A record round-robin.
+
++----------------------+------------------------+
+| Environment Variable | ``AUTOCLUSTER_HOST``   |
++----------------------+------------------------+
+| Setting Key          | ``autocluster_host``   |
++----------------------+------------------------+
+| Data type            | ``string``             |
++----------------------+------------------------+
+| Default Value        | ``consul``             |
++----------------------+------------------------+
