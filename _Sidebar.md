@@ -1,5 +1,6 @@
 - [Home](Home)
-- [Configuration](Configuration)
+- Configuration
+  - [General Settings](General Settings)
   - [Consul](Consul Configuration)
   - [DNS](DNS Configuration)
   - [EC2](EC2 Configuration)
