@@ -16,7 +16,7 @@ Which type of service discovery backend to use. One of ``consul``, ``etcd``, or 
 
 **Long name Support**
 
-When set to ``true`` this will cause RabbitMQ and the autocluster plugin to use fully
+When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully
 qualified names to identify nodes.
 
 +----------------------+---------------------------+
