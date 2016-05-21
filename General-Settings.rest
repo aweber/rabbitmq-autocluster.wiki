@@ -1,3 +1,6 @@
+Configuration for the plugin can be set in two places: operating system environment variables
+or the ``rabbitmq.config`` file under the ``autocluster`` stanza.
+
 The following settings apply to the general configuration of the plugin:
 
 **Backend Type**
