@@ -14,6 +14,21 @@ Which type of service discovery backend to use. One of ``consul``, ``etcd``, or 
 | Default Value        | ``consul``             |
 +----------------------+------------------------+
 
+**Failure Mode**
+
+What behavior to use when the node fails to cluster with an existing RabbitMQ cluster. The two 
+valid options are ``ignore`` and ``stop``.
+
++----------------------+-------------------------+
+| Environment Variable | ``AUTOCLUSTER_FAILURE`` |
++----------------------+-------------------------+
+| Setting Key          | ``autocluster_failure`` |
++----------------------+-------------------------+
+| Data type            | ``atom``                |
++----------------------+-------------------------+
+| Default Value        | ``ignore``              |
++----------------------+-------------------------+
+
 **Long name Support**
 
 When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully
