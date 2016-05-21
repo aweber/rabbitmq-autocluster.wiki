@@ -11,7 +11,7 @@ The URI scheme to use when connecting to Consul
 +----------------------+------------------------+
 | Setting Key          | ``consul_scheme``      |
 +----------------------+------------------------+
-| Data type            | ``list``               |
+| Data type            | ``string``             |
 +----------------------+------------------------+
 | Default Value        | ``http``               |
 +----------------------+------------------------+
@@ -25,7 +25,7 @@ The hostname to use when connecting to Consul's API
 +----------------------+------------------------+
 | Setting Key          | ``consul_host``        |
 +----------------------+------------------------+
-| Data type            | ``list``               |
+| Data type            | ``string``             |
 +----------------------+------------------------+
 | Default Value        | ``localhost``          |
 +----------------------+------------------------+
@@ -39,7 +39,7 @@ The port to use when connecting to Consul's API
 +----------------------+------------------------+
 | Setting Key          | ``consul_port``        |
 +----------------------+------------------------+
-| Data type            | ``int``                |
+| Data type            | ``integer``            |
 +----------------------+------------------------+
 | Default Value        | ``8500``               |
 +----------------------+------------------------+
@@ -53,9 +53,7 @@ The Consul access token to use when registering the node with Consul *(optional)
 +----------------------+------------------------+
 | Setting Key          | ``consul_acl``         |
 +----------------------+------------------------+
-| Data type            | ``list``               |
-+----------------------+------------------------+
-| Default Value        | null                   |
+| Data type            | ``string``             |
 +----------------------+------------------------+
 
 **Consul Service Name**
@@ -67,7 +65,7 @@ The name of the service to register with Consul for automatic clustering
 +----------------------+-------------------------+
 | Setting Key          | ``consul_service``      |
 +----------------------+-------------------------+
-| Data type            | ``list``                |
+| Data type            | ``string``              |
 +----------------------+-------------------------+
 | Default Value        | ``rabbitmq``            |
 +----------------------+-------------------------+
@@ -82,9 +80,7 @@ for automatic clustering *(optional)*
 +----------------------+---------------------------+
 | Setting Key          | ``consul_service_prefix`` |
 +----------------------+---------------------------+
-| Data type            | ``list``                  |
-+----------------------+---------------------------+
-| Default Value        | null                      |
+| Data type            | ``string``                |
 +----------------------+---------------------------+
 
 **Consul Service Port**
@@ -97,7 +93,7 @@ service registration to double as a general RabbitMQ service registration
 +----------------------+-------------------------+
 | Setting Key          | ``consul_service_port`` |
 +----------------------+-------------------------+
-| Data type            | ``list``                |
+| Data type            | ``integer``             |
 +----------------------+-------------------------+
 | Default Value        | ``5672``                |
 +----------------------+-------------------------+
@@ -115,7 +111,7 @@ know that RabbitMQ is alive an healthy.
 +----------------------+-------------------------+
 | Setting Key          | ``consul_service_ttl``  |
 +----------------------+-------------------------+
-| Data type            | ``list``                |
+| Data type            | ``integer``             |
 +----------------------+-------------------------+
 | Default Value        | ``30``                  |
 +----------------------+-------------------------+
