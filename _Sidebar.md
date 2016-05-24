@@ -1,9 +1,9 @@
 - [Home](Home)
 - Configuration
   - [General Settings](General Settings)
+  - [AWS](AWS Configuration)
   - [Consul](Consul Configuration)
   - [DNS](DNS Configuration)
-  - [EC2](EC2 Configuration)
   - [etcd](etcd Configuration)
 - [Development](Development-Environment)
 - Roadmap
