@@ -1,123 +1,47 @@
-Settings
---------
-The following settings apply to the consul backend only.
+The following settings impact the configuration of the consul backend for the autocluster plugin:
 
-**Consul URL Scheme**
+Consul Scheme
+    The URI scheme to use when connecting to Consul
+Consul Host
+    The hostname to use when connecting to Consul's API
+Consul Port
+    The port to use when connecting to Consul's API
+Consul ACL Token
+    The Consul access token to use when registering the node with Consul *(optional)*
+Consul Service Name
+    The name of the service to register with Consul for automatic clustering
+Consul Service Prefix
+    A prefix that is prepending to the service name when registering with Consul for automatic clustering *(optional)*
+Consul Service Port
+    Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. **Note**: Set the ``SERVICE_PORT`` to an empty value to disable port announcement and health checking.  For example: ``SERVICE_PORT=""``
+Consul Service TTL
+    Used to specify the Consul health check TTL interval that is used to let Consul know that RabbitMQ is alive an healthy.
+    
+Configuration Details
+~~~~~~~~~~~~~~~~~~~~~
 
-The URI scheme to use when connecting to Consul
-
-+----------------------+------------------------+
-| Environment Variable | ``CONSUL_SCHEME``      |
-+----------------------+------------------------+
-| Setting Key          | ``consul_scheme``      |
-+----------------------+------------------------+
-| Data type            | ``string``             |
-+----------------------+------------------------+
-| Default Value        | ``http``               |
-+----------------------+------------------------+
-
-**Consul Host**
-
-The hostname to use when connecting to Consul's API
-
-+----------------------+------------------------+
-| Environment Variable | ``CONSUL_HOST``        |
-+----------------------+------------------------+
-| Setting Key          | ``consul_host``        |
-+----------------------+------------------------+
-| Data type            | ``string``             |
-+----------------------+------------------------+
-| Default Value        | ``localhost``          |
-+----------------------+------------------------+
-
-**Consul Port**
-
-The port to use when connecting to Consul's API
-
-+----------------------+------------------------+
-| Environment Variable | ``CONSUL_PORT``        |
-+----------------------+------------------------+
-| Setting Key          | ``consul_port``        |
-+----------------------+------------------------+
-| Data type            | ``integer``            |
-+----------------------+------------------------+
-| Default Value        | ``8500``               |
-+----------------------+------------------------+
-
-**Consul ACL Token**
-
-The Consul access token to use when registering the node with Consul *(optional)*
-
-+----------------------+------------------------+
-| Environment Variable | ``CONSUL_ACL``         |
-+----------------------+------------------------+
-| Setting Key          | ``consul_acl``         |
-+----------------------+------------------------+
-| Data type            | ``string``             |
-+----------------------+------------------------+
-
-**Consul Service Name**
-
-The name of the service to register with Consul for automatic clustering
-
-+----------------------+-------------------------+
-| Environment Variable | ``CONSUL_SERVICE``      |
-+----------------------+-------------------------+
-| Setting Key          | ``consul_service``      |
-+----------------------+-------------------------+
-| Data type            | ``string``              |
-+----------------------+-------------------------+
-| Default Value        | ``rabbitmq``            |
-+----------------------+-------------------------+
-
-**Consul Service Prefix**
-
-A prefix that is prepending to the service name when registering with Consul
-for automatic clustering *(optional)*
-
-+----------------------+---------------------------+
-| Environment Variable | ``CONSUL_SERVICE_PREFIX`` |
-+----------------------+---------------------------+
-| Setting Key          | ``consul_service_prefix`` |
-+----------------------+---------------------------+
-| Data type            | ``string``                |
-+----------------------+---------------------------+
-
-**Consul Service Port**
-
-Used to set a port for the service in Consul, allowing for the automatic clustering
-service registration to double as a general RabbitMQ service registration
-
-+----------------------+-------------------------+
-| Environment Variable | ``CONSUL_SERVICE_PORT`` |
-+----------------------+-------------------------+
-| Setting Key          | ``consul_service_port`` |
-+----------------------+-------------------------+
-| Data type            | ``integer``             |
-+----------------------+-------------------------+
-| Default Value        | ``5672``                |
-+----------------------+-------------------------+
-
-.. note:: Set the ``SERVICE_PORT`` to an empty value to disable port announcement
-and health checking.  For example: ``SERVICE_PORT=""``
-
-**Consul Service TTL**
-
-Used to specify the Consul health check TTL interval that is used to let Consul
-know that RabbitMQ is alive an healthy.
-
-+----------------------+-------------------------+
-| Environment Variable | ``CONSUL_SERVICE_TTL``  |
-+----------------------+-------------------------+
-| Setting Key          | ``consul_service_ttl``  |
-+----------------------+-------------------------+
-| Data type            | ``integer``             |
-+----------------------+-------------------------+
-| Default Value        | ``30``                  |
-+----------------------+-------------------------+
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Setting               | Environment Variable      | Setting Key               | Type        | Default       |
++=======================+===========================+===========================+=============+===============+
+| Consul Scheme         | ``CONSUL_SCHEME``         | ``consul_scheme``         | ``string``  | ``http``      |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Host           | ``CONSUL_HOST``           | ``consul_host``           | ``string``  | ``localhost`` |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Port           | ``CONSUL_PORT``           | ``consul_port``           | ``integer`` | ``8500``      |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul ACL            | ``CONSUL_ACL``            | ``consul_acl``            | ``string``  |               |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Service        | ``CONSUL_SERVICE``        | ``consul_service``        | ``string``  | ``rabbitmq``  |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Service Prefix | ``CONSUL_SERVICE_PREFIX`` | ``consul_service_prefix`` | ``string``  |               |  
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Service Port   | ``CONSUL_SERVICE_PORT``   | ``consul_service_port``   | ``integer`` | ``5672``      |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
+| Consul Service TTL    | ``CONSUL_SERVICE_TTL``    | ``consul_service_ttl``    | ``integer`` | ``30``        |
++-----------------------+---------------------------+---------------------------+-------------+---------------+
 
 Example rabbitmq.config
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 .. code-block:: erlang
 
     [{autocluster,
