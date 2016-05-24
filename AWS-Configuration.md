@@ -99,3 +99,20 @@ For non-autoscaling group based clusters, the following configuration demonstrat
   ]}
 ].
 ```
+
+## Example Cloud-Init
+The following is an example cloud-init that was tested with Ubuntu Trusty for use with an Autoscaling Group:
+
+```yaml
+#cloud-config
+apt_update: true
+apt_upgrade: true
+apt_sources:
+ - source: deb https://apt.dockerproject.org/repo ubuntu-trusty main
+   keyid: 58118E89F3A912897C070ADBF76221572C52609D
+   filename: docker.list
+packages:
+ - docker-engine
+runcmd:
+ - docker run -d --name rabbitmq --net=host -p 4369:4369 -p 5672:5672 -p 15672:15672 -p 25672:25672 gavinmroy/rabbitmq-autocluster
+```
