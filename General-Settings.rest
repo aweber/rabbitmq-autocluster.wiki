@@ -3,77 +3,99 @@ or the ``rabbitmq.config`` file under the ``autocluster`` stanza.
 
 The following settings apply to the general configuration of the plugin:
 
-**Backend Type**
-
+Backend Type
+------------
 Which type of service discovery backend to use. One of ``aws``, ``consul``, ``dns``, or ``etcd``.
 
-+----------------------+-------------+-----------+
-| Environment Variable | Setting Key | Data Type |
-+======================+=============+===========+
-| ``AUTOCLUSTER_TYPE`` | ``backend`` | ``atom``  |
-+----------------------+-------------+-----------+
+Environment Variable
+    ``AUTOCLUSTER_TYPE``
+Setting Key
+     ``backend``
+Data Type
+    ``atom``
 
-**Startup Delay**
-
+Startup Delay
+-------------
 To prevent a race condition when creating a new cluster for the first time, the startup delay performs a random sleep that should cause nodes to start in a slightly random offset from each other. The setting lets you control the maximum value for the startup delay.
 
-+-----------------------+-------------------+-------------+---------------+
-| Environment Variable  | Setting Key       | Data Type   | Default Value |
-+=======================+===================+=============+===============+
-| ``AUTOCLUSTER_DELAY`` | ``startup_delay`` | ``integer`` | ``5``         |
-+-----------------------+-------------------+-------------+---------------+
+Environment Variable
+    ``AUTOCLUSTER_DELAY``
+Setting Key
+     ``startup_delay``
+Data Type
+    ``integer``
+Default Value
+    ``5``
 
-**Failure Mode**
-
+Failure Mode
+------------
 What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 
-+-------------------------+-------------------------+-------------+---------------+
-| Environment Variable    | Setting Key             | Data Type   | Default Value |
-+=========================+=========================+=============+===============+
-| ``AUTOCLUSTER_FAILURE`` | ``autocluster_failure`` | ``atom``    | ``ignore``    |
-+-------------------------+-------------------------+-------------+---------------+
+Environment Variable
+    ``AUTOCLUSTER_FAILURE``
+Setting Key
+     ``autocluster_failure``
+Data Type
+    ``atom``
+Default Value
+    ``ignore``
 
-**Longname (FQDN) Support**
+Longname (FQDN) Support
+-----------------------
+This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. 
 
-This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. **Note**: This is configured in the ``rabbit`` stanza of the configuration *not* the *autocluster* stanza.
+**Note**: This is configured in the ``rabbit`` stanza of the configuration *not* the *autocluster* stanza.
 
-+---------------------------+--------------+-------------+---------------+
-| Environment Variable      | Setting Key  | Data Type   | Default Value |
-+===========================+==============+=============+===============+
-| ``RABBITMQ_USE_LONGNAME`` | ``longname`` | ``bool``    | ``false``     |
-+---------------------------+--------------+-------------+---------------+
+Environment Variable
+    ``RABBITMQ_USE_LONGNAME``
+Setting Key
+     ``rabbit`` > ``autocluster_failure``
+Data Type
+    ``bool``
+Default Value
+    ``false``
 
-**Cluster Node Type**
+Node Type
+---------
+Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the [RabbitMQ Clustering Guide](https://www.rabbitmq.com/clustering.html) for more information.
 
-Allows you to specify the type of node to join the cluster as.
+Environment Variable
+    ``RABBITMQ_NODE_TYPE``
+Setting Key
+     ``node_type``
+Data Type
+    ``atom``
+Default Value
+    ``disc``
 
-+------------------------+---------------+-------------+---------------+
-| Environment Variable   | Setting Key   | Data Type   | Default Value |
-+========================+===============+=============+===============+
-| ``RABBITMQ_NODE_TYPE`` | ``node_type`` | ``atom``    | ``disc``      |
-+------------------------+---------------+-------------+---------------+
-
-**Cluster Cleanup**
+Cluster Cleanup
+---------------
 
 Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone.
 
-*Note: This is an experimental feature and should be used with caution.*
+**Note**: This is an experimental feature and should be used with caution.
 
-+-------------------------+---------------+-------------+---------------+
-| Environment Variable    | Setting Key   | Data Type   | Default Value |
-+=========================+===============+=============+===============+
-| ``AUTOCLUSTER_CLEANUP`` | ``cleanup``   | ``bool``    | ``false``     |
-+-------------------------+---------------+-------------+---------------+
+Environment Variable
+    ``AUTOCLUSTER_CLEANUP``
+Setting Key
+     ``cleanup``
+Data Type
+    ``bool``
+Default Value
+    ``false``
 
-**Cleanup Interval**
-
+Cleanup Interval
+^^^^^^^^^^^^^^^^
 If cluster cleanup is enabled, this is the interval that specifies how often to look for dead nodes to remove (in seconds).
 
-+----------------------+----------------------+-------------+---------------+
-| Environment Variable | Setting Key          | Data Type   | Default Value |
-+======================+======================+=============+===============+
-| ``CLEANUP_INTERVAL`` | ``cleanup_interval`` | ``integer`` | ``60``        |
-+----------------------+----------------------+-------------+---------------+
+Environment Variable
+    ``CLEANUP_INTERVAL``
+Setting Key
+     ``cleanup_interval``
+Data Type
+    ``integer``
+Default Value
+    ``60``
 
 Logging Configuration
 ---------------------
