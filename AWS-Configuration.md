@@ -1,6 +1,6 @@
 ## Plugin Configuration
 
-The following settings impact the behavior of the EC2 backend. See the AWS API Credentials section below for additional settings.
+The following settings impact the behavior of the AWS EC2 backend. See the AWS API Credentials section below for additional settings.
 
  Environment Variable | Setting Key           | Data type      | Default value | Description
  -------------------- | --------------------- | -------------- | ------------- | ------------------------------
