@@ -25,7 +25,7 @@ Settings Details
 You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
 
 +------------------+---------------------------+-------------------------+-------------+------------+
-| Setting          | Environment Variable      | Setting Key             | Data Type   | Default    |
+| Setting          | Environment Variable      | Setting Key             | Type        | Default    |
 +==================+===========================+=========================+=============+============+
 | Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | None       |
 +------------------+---------------------------+-------------------------+-------------+------------+
@@ -33,7 +33,7 @@ You are able to configure autocluster plugin via Environment Variables or in the
 +------------------+---------------------------+-------------------------+-------------+------------+
 | Failure Mode     | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore`` |
 +------------------+---------------------------+-------------------------+-------------+------------+
-| Longname Support | ``RABBITMQ_USE_LONGNAME`` | ``longname``            | ``bool``    | ``false``  |
+| Longname         | ``RABBITMQ_USE_LONGNAME`` | ``longname``            | ``bool``    | ``false``  |
 +------------------+---------------------------+-------------------------+-------------+------------+
 | Node Type        | ``RABBITMQ_NODE_TYPE``    | ``node_type``           | ``atom``    | ``disc``   |
 +------------------+---------------------------+-------------------------+-------------+------------+
