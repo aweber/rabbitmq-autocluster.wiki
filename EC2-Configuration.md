@@ -5,10 +5,9 @@ The following settings impact the behavior of the EC2 backend. See the AWS API C
  Environment Variable | Setting Key           | Data type      | Default value | Description
  -------------------- | --------------------- | -------------- | ------------- | ------------------------------
  ``AUTOSCALING``      | ``aws_autoscaling``   | ``atom``       | ``false``     | Cluster based upon membership in an Autoscaling Group. Set to ``true`` to enable.
- ``EC2_TAGS``         | ``aws_ec2_tags``      | ``[string()]`` |               | Filter the cluster node list with the specified tags. Use a comma delimiter for multiple tags when specifying as an environment variable.
+ ``AWS_EC2_TAGS``     | ``aws_ec2_tags``      | ``[string()]`` |               | Filter the cluster node list with the specified tags. Use a comma delimiter for multiple tags when specifying as an environment variable.
 
-
-If autoscaling group is specified, the EC2 backend will dynamically determine the autoscaling group that the node is a member of and attempt to join the other nodes in the autoscaling group. 
+If``aws_autoscaling`` is enabled, the EC2 backend will dynamically determine the autoscaling group that the node is a member of and attempt to join the other nodes in the autoscaling group. 
 
 If ``aws_autoscaling`` is disabled, you must specify EC2 tags to use to filter the nodes that the backend should cluster with.
 
