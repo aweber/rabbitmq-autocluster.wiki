@@ -12,7 +12,9 @@ Startup Delay
 Failure Mode
     What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 Longname (FQDN) Support
-    This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. **Note**: This is configured in the ``rabbit`` stanza of the configuration *not* the *autocluster* stanza.
+    This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes.
+Node Name
+    Like Longname Support, Node Name is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin. The ``RABBITMQ_NODENAME`` environment variable explicitly sets the node name that is used to identify the node with RabbitMQ. The autocluster plugin will use this value when constructing the local part/name/prefix for all nodes in this cluster. For example, if ``RABBITMQ_NODENAME`` is set to ``bunny@rabbit1``, ``bunny`` will be prefixed to all nodes discovered by the various backends.
 Node Type
     Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the `RabbitMQ Clustering Guide <https://www.rabbitmq.com/clustering.html>`_ for more information.
 Cluster Cleanup
@@ -24,23 +26,25 @@ Settings Details
 ----------------
 You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
 
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Setting          | Environment Variable      | Setting Key             | Type        | Default    |
-+==================+===========================+=========================+=============+============+
-| Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | None       |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Startup Delay    | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``      |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Failure Mode     | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore`` |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Longname         | ``RABBITMQ_USE_LONGNAME`` | ``longname``            | ``bool``    | ``false``  |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Node Type        | ``RABBITMQ_NODE_TYPE``    | ``node_type``           | ``atom``    | ``disc``   |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Cluster Cleanup  | ``AUTOCLUSTER_CLEANUP``   | ``cluster_cleanup``     | ``bool``    | ``false``  |
-+------------------+---------------------------+-------------------------+-------------+------------+
-| Cleanup Interval | ``CLEANUP_INTERVAL``      | ``cleanup_interval``    | ``integer`` | ``60``     |
-+------------------+---------------------------+-------------------------+-------------+------------+
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Setting          | Environment Variable      | Setting Key             | Type        | Default              |
++==================+===========================+=========================+=============+======================+
+| Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | None                 |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Startup Delay    | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``                |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Failure Mode     | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore``           |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Longname         | ``RABBITMQ_USE_LONGNAME`` |                         | ``bool``    | ``false``            |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Node Name        | ``RABBITMQ_NODENAME``     |                         | ``string``  | ``rabbit@$HOSTNAME`` |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Node Type        | ``RABBITMQ_NODE_TYPE``    | ``node_type``           | ``atom``    | ``disc``             |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Cluster Cleanup  | ``AUTOCLUSTER_CLEANUP``   | ``cluster_cleanup``     | ``bool``    | ``false``            |
++------------------+---------------------------+-------------------------+-------------+----------------------+
+| Cleanup Interval | ``CLEANUP_INTERVAL``      | ``cleanup_interval``    | ``integer`` | ``60``               |
++------------------+---------------------------+-------------------------+-------------+----------------------+
 
 Logging Configuration
 ---------------------
