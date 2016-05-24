@@ -2,7 +2,7 @@
 
 The following settings impact the behavior of the AWS EC2 backend. See the AWS API Credentials section below for additional settings.
 
- Environment Variable | Setting Key           | Data type      | Default value | Description
+ Environment Variable | Setting Key           | Type           | Default       | Description
  -------------------- | --------------------- | -------------- | ------------- | ------------------------------
  ``AUTOSCALING``      | ``aws_autoscaling``   | ``atom``       | ``false``     | Cluster based upon membership in an Autoscaling Group. Set to ``true`` to enable.
  ``AWS_EC2_TAGS``     | ``aws_ec2_tags``      | ``[string()]`` |               | Filter the cluster node list with the specified tags. Use a comma delimiter for multiple tags when specifying as an environment variable.
@@ -34,7 +34,7 @@ The credentials values have the following precedence:
 
 The following settings and environment variables impact the configuration and credentials behavior. For more information see the [Amazon AWS CLI documentation](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
 
- Environment Variable            | Setting Key        | Data type  | Default
+ Environment Variable            | Setting Key        | Type       | Default
  ------------------------------- | ------------------ | ---------- | ------------
  ``AWS_ACCESS_KEY_ID``           | ``aws_access_key`` | ``string`` |
  ``AWS_SECRET_ACCESS_KEY``       | ``aws_secret_key`` | ``string`` |
