@@ -5,7 +5,7 @@ The following settings apply to the general configuration of the plugin:
 
 **Backend Type**
 
-Which type of service discovery backend to use. One of ``consul``, ``etcd``, ``dns``, or ``aws``.
+Which type of service discovery backend to use. One of ``aws``, ``consul``, ``dns``, or ``etcd``.
 
 +----------------------+------------------------+
 | Environment Variable | ``AUTOCLUSTER_TYPE``   |
