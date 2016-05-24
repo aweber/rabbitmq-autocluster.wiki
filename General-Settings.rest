@@ -1,108 +1,51 @@
 Configuration for the plugin can be set in two places: operating system environment variables
 or the ``rabbitmq.config`` file under the ``autocluster`` stanza.
 
-The following settings apply to the general configuration of the plugin:
+Available Settings
+------------------
+The following settings are available for all service discovery backends:
 
 Backend Type
-------------
-Which type of service discovery backend to use. One of ``aws``, ``consul``, ``dns``, or ``etcd``.
-
-Environment Variable
-    ``AUTOCLUSTER_TYPE``
-Setting Key
-     ``backend``
-Data Type
-    ``atom``
-
+    Which type of service discovery backend to use. One of ``aws``, ``consul``, ``dns``, or ``etcd``.
 Startup Delay
--------------
-To prevent a race condition when creating a new cluster for the first time, the startup delay performs a random sleep that should cause nodes to start in a slightly random offset from each other. The setting lets you control the maximum value for the startup delay.
-
-Environment Variable
-    ``AUTOCLUSTER_DELAY``
-Setting Key
-     ``startup_delay``
-Data Type
-    ``integer``
-Default Value
-    ``5``
-
+    To prevent a race condition when creating a new cluster for the first time, the startup delay performs a random sleep that should cause nodes to start in a slightly random offset from each other. The setting lets you control the maximum value for the startup delay.
 Failure Mode
-------------
-What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
-
-Environment Variable
-    ``AUTOCLUSTER_FAILURE``
-Setting Key
-     ``autocluster_failure``
-Data Type
-    ``atom``
-Default Value
-    ``ignore``
-
+    What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 Longname (FQDN) Support
------------------------
-This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. 
-
-**Note**: This is configured in the ``rabbit`` stanza of the configuration *not* the *autocluster* stanza.
-
-Environment Variable
-    ``RABBITMQ_USE_LONGNAME``
-Setting Key
-     ``rabbit`` > ``autocluster_failure``
-Data Type
-    ``bool``
-Default Value
-    ``false``
-
+    This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. **Note**: This is configured in the ``rabbit`` stanza of the configuration *not* the *autocluster* stanza.
 Node Type
----------
-Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the [RabbitMQ Clustering Guide](https://www.rabbitmq.com/clustering.html) for more information.
-
-Environment Variable
-    ``RABBITMQ_NODE_TYPE``
-Setting Key
-     ``node_type``
-Data Type
-    ``atom``
-Default Value
-    ``disc``
-
+    Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the `RabbitMQ Clustering Guide <https://www.rabbitmq.com/clustering.html>`_ for more information.
 Cluster Cleanup
----------------
-
-Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone.
-
-**Note**: This is an experimental feature and should be used with caution.
-
-Environment Variable
-    ``AUTOCLUSTER_CLEANUP``
-Setting Key
-     ``cleanup``
-Data Type
-    ``bool``
-Default Value
-    ``false``
-
+    Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone. **Note**: This is an experimental feature and should be used with caution.
 Cleanup Interval
-^^^^^^^^^^^^^^^^
-If cluster cleanup is enabled, this is the interval that specifies how often to look for dead nodes to remove (in seconds).
+    If cluster cleanup is enabled, this is the interval that specifies how often to look for dead nodes to remove (in seconds).
 
-Environment Variable
-    ``CLEANUP_INTERVAL``
-Setting Key
-     ``cleanup_interval``
-Data Type
-    ``integer``
-Default Value
-    ``60``
+Settings Details
+----------------
+You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
+
++------------------+---------------------------+-------------------------+-------------+------------+
+| Setting          | Environment Variable      | Setting Key             | Data Type   | Default    |
++==================+===========================+=========================+=============+============+
+| Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | None       |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Startup Delay    | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``      |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Failure Mode     | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore`` |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Longname Support | ``RABBITMQ_USE_LONGNAME`` | ``longname``            | ``bool``    | ``false``  |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Node Type        | ``RABBITMQ_NODE_TYPE``    | ``node_type``           | ``atom``    | ``disc``   |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Cluster Cleanup  | ``AUTOCLUSTER_CLEANUP``   | ``cluster_cleanup``     | ``bool``    | ``false``  |
++------------------+---------------------------+-------------------------+-------------+------------+
+| Cleanup Interval | ``CLEANUP_INTERVAL``      | ``cleanup_interval``    | ``integer`` | ``60``     |
++------------------+---------------------------+-------------------------+-------------+------------+
 
 Logging Configuration
 ---------------------
 
-autocluster will register itself as a configured logger with RabbitMQ if no log
-configuration for it exists. To configure logging for the plugin, you add it to
-the ``rabbit`` ``log_levels`` configuration like so:
+autocluster will register itself as a configured logger with RabbitMQ if no log configuration for it exists. To configure logging for the plugin, you add it to the ``rabbit`` ``log_levels`` configuration like so:
 
 .. code-block:: erlang
 
