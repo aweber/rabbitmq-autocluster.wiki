@@ -12,7 +12,7 @@ Startup Delay
 Failure Mode
     What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 Longname (FQDN) Support
-    This is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes.
+    This is a RabbitMQ  environment variable setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. For more information about the ``RABBITMQ_USE_LONGNAME`` environment variable, see the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html#define-environment-variables>`_.
 Node Name
     Like Longname Support, Node Name is a RabbitMQ setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin. The ``RABBITMQ_NODENAME`` environment variable explicitly sets the node name that is used to identify the node with RabbitMQ. The autocluster plugin will use this value when constructing the local part/name/prefix for all nodes in this cluster. For example, if ``RABBITMQ_NODENAME`` is set to ``bunny@rabbit1``, ``bunny`` will be prefixed to all nodes discovered by the various backends. For more information about the ``RABBITMQ_NODENAME`` environment variable, see the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html#define-environment-variables>`_.
 Node Type
