@@ -15,20 +15,19 @@ If ``aws_autoscaling`` is disabled, you must specify EC2 tags to use to filter t
 
 As with the [AWS CLI](http://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html), the ``autocluster`` plugin configures the AWS API requests by attempting to resolve the values in a number of steps.
 
-The configuration values have the following precedence:
+The configuration values are discovered in the following order:
 
-- Explicitly configured in the ``autocluster`` configuration.
-- Environment variables
-- Configuration file
-- EC2 Instance Metadata Service where applicable
-- Credentials Precedence
+1. Explicitly configured in the ``autocluster`` configuration.
+2. Environment variables
+3. Configuration file
+4. EC2 Instance Metadata Service (for Region)
 
-The credentials values have the following precedence:
+The credentials values are discovered in the following order:
 
-- Explicitly configured in the ``autocluster`` configuration.
-- Environment variables
-- Credentials file
-- EC2 Instance Metadata Service
+1. Explicitly configured in the ``autocluster`` configuration.
+2. Environment variables
+3. Credentials file
+4. EC2 Instance Metadata Service
 
 ### AWS Credentials and Configuration Settings
 
