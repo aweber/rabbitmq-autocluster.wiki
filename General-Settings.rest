@@ -29,7 +29,7 @@ You are able to configure autocluster plugin via Environment Variables or in the
 +------------------+---------------------------+-------------------------+-------------+----------------------+
 | Setting          | Environment Variable      | Setting Key             | Type        | Default              |
 +==================+===========================+=========================+=============+======================+
-| Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | None                 |
+| Backend Type     | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | ``unconfigured``     |
 +------------------+---------------------------+-------------------------+-------------+----------------------+
 | Startup Delay    | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``                |
 +------------------+---------------------------+-------------------------+-------------+----------------------+
