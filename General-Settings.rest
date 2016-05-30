@@ -49,7 +49,7 @@ You are able to configure autocluster plugin via Environment Variables or in the
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
 | Cleanup Interval  | ``CLEANUP_INTERVAL``      | ``cleanup_interval``    | ``integer`` | ``60``               |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Cleanup Warn Only | ``CLEANUP_WARN_ONLY``     | ``cluster_warn_only``   | ``bool``    | ``true``             |
+| Cleanup Warn Only | ``CLEANUP_WARN_ONLY``     | ``cleanup_warn_only``   | ``bool``    | ``true``             |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
 
 Logging Configuration
