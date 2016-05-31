@@ -43,7 +43,7 @@ Configuration Details
 | Consul Service Auto   | ``CONSUL_SVC_ADDR_AUTO``  | ``consul_service_port``    | ``boolean`` | ``false``     |
 | Address               |                           |                            |             |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service Port   | ``CONSUL_SVC_PORT`    `   | ``consul_service_port``    | ``integer`` | ``5672``      |
+| Consul Service Port   | ``CONSUL_SVC_PORT``       | ``consul_service_port``    | ``integer`` | ``5672``      |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 | Consul Service TTL    | ``CONSUL_SVC_TTL``        | ``consul_service_ttl``     | ``integer`` | ``30``        |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
