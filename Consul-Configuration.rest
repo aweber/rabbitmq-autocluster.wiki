@@ -8,17 +8,17 @@ Consul Port
     The port to use when connecting to Consul's API
 Consul ACL Token
     The Consul access token to use when registering the node with Consul *(optional)*
-Consul Service Address
-    An IP address or host name to use when registering the service. This is useful when you are testing with a single Consul server instead of having an agent for every RabbitMQ node. If this is specified, the value will automatically be appended to the service ID. *(optional)*
-Consul Service Auto Address
-    Use the hostname of the current machine for the service address when registering the service with Consul. This is useful when you are testing with a single Consul server instead of having an agent for every RabbitMQ node. If this is enabled, the hostname will automatically be appended to the service ID. *(optional)*
-Consul Service Name
+Service Name
     The name of the service to register with Consul for automatic clustering
-Consul Service Port
+Service Address
+    An IP address or host name to use when registering the service. This is useful when you are testing with a single Consul server instead of having an agent for every RabbitMQ node. If this is specified, the value will automatically be appended to the service ID. *(optional)*
+Service Auto Address
+    Use the hostname of the current machine for the service address when registering the service with Consul. This is useful when you are testing with a single Consul server instead of having an agent for every RabbitMQ node. If this is enabled, the hostname will automatically be appended to the service ID. *(optional)*
+Service Port
     Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. 
 
     **Note**: Set the ``CONSUL_SVC_PORT`` to an empty value to disable port announcement and health checking.  For example: ``CONSUL_SVC_PORT=""``
-Consul Service TTL
+Service TTL
     Used to specify the Consul health check TTL interval that is used to let Consul know that RabbitMQ is alive an healthy.
     
 Configuration Details
@@ -33,19 +33,17 @@ Configuration Details
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 | Consul Port           | ``CONSUL_PORT``           | ``consul_port``            | ``integer`` | ``8500``      |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul ACL            | ``CONSUL_ACL``            | ``consul_acl``             | ``string``  |               |
+| Consul ACL Token      | ``CONSUL_ACL_TOKEN``      | ``consul_acl_token``       | ``string``  |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service        | ``CONSUL_SVC``            | ``consul_svc``             | ``string``  | ``rabbitmq``  |
+| Service Name          | ``CONSUL_SVC``            | ``consul_svc``             | ``string``  | ``rabbitmq``  |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service        | ``CONSUL_SVC_ADDR``       | ``consul_svc_addr``        | ``string``  |               |
-| Address               |                           |                            |             |               |
+| Service Address       | ``CONSUL_SVC_ADDR``       | ``consul_svc_addr``        | ``string``  |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service Auto   | ``CONSUL_SVC_ADDR_AUTO``  | ``consul_svc_addr_auto``   | ``boolean`` | ``false``     |
-| Address               |                           |                            |             |               |
+| Service Auto Address  | ``CONSUL_SVC_ADDR_AUTO``  | ``consul_svc_addr_auto``   | ``boolean`` | ``false``     |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service Port   | ``CONSUL_SVC_PORT``       | ``consul_svc_port``        | ``integer`` | ``5672``      |
+| Service Port          | ``CONSUL_SVC_PORT``       | ``consul_svc_port``        | ``integer`` | ``5672``      |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service TTL    | ``CONSUL_SVC_TTL``        | ``consul_svc_ttl``         | ``integer`` | ``30``        |
+| Service TTL           | ``CONSUL_SVC_TTL``        | ``consul_svc_ttl``         | ``integer`` | ``30``        |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 
 Example rabbitmq.config
