@@ -15,7 +15,9 @@ Consul Service Auto Address
 Consul Service Name
     The name of the service to register with Consul for automatic clustering
 Consul Service Port
-    Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. **Note**: Set the ``CONSUL_SVC_PORT`` to an empty value to disable port announcement and health checking.  For example: ``CONSUL_SVC_PORT=""``
+    Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. 
+
+    **Note**: Set the ``CONSUL_SVC_PORT`` to an empty value to disable port announcement and health checking.  For example: ``CONSUL_SVC_PORT=""``
 Consul Service TTL
     Used to specify the Consul health check TTL interval that is used to let Consul know that RabbitMQ is alive an healthy.
     
