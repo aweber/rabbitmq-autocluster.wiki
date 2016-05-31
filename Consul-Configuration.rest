@@ -35,17 +35,17 @@ Configuration Details
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 | Consul ACL            | ``CONSUL_ACL``            | ``consul_acl``             | ``string``  |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service        | ``CONSUL_SVC``            | ``consul_service``         | ``string``  | ``rabbitmq``  |
+| Consul Service        | ``CONSUL_SVC``            | ``consul_svc``             | ``string``  | ``rabbitmq``  |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service        | ``CONSUL_SVC_ADDR``       | ``consul_service_address`` | ``string``  |               |
+| Consul Service        | ``CONSUL_SVC_ADDR``       | ``consul_svc_addr``        | ``string``  |               |
 | Address               |                           |                            |             |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service Auto   | ``CONSUL_SVC_ADDR_AUTO``  | ``consul_service_port``    | ``boolean`` | ``false``     |
+| Consul Service Auto   | ``CONSUL_SVC_ADDR_AUTO``  | ``consul_svc_addr_auto``   | ``boolean`` | ``false``     |
 | Address               |                           |                            |             |               |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service Port   | ``CONSUL_SVC_PORT``       | ``consul_service_port``    | ``integer`` | ``5672``      |
+| Consul Service Port   | ``CONSUL_SVC_PORT``       | ``consul_svc_port``        | ``integer`` | ``5672``      |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
-| Consul Service TTL    | ``CONSUL_SVC_TTL``        | ``consul_service_ttl``     | ``integer`` | ``30``        |
+| Consul Service TTL    | ``CONSUL_SVC_TTL``        | ``consul_svc_ttl``         | ``integer`` | ``30``        |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 
 Example rabbitmq.config
