@@ -12,7 +12,7 @@ Startup Delay
 Failure Mode
     What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 Log Level
-    In addition to being able to set the log level using RabbitMQ's ``log_levels`` configuration, you can also set the log level via an environment variable.
+    In addition to being able to set the log level using RabbitMQ's ``log_levels`` configuration, you can also set the log level via an environment variable. *Added in v0.6*
 Longname (FQDN) Support
     This is a RabbitMQ  environment variable setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. For more information about the ``RABBITMQ_USE_LONGNAME`` environment variable, see the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html#define-environment-variables>`_.
 Node Name
@@ -20,13 +20,13 @@ Node Name
 Node Type
     Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the `RabbitMQ Clustering Guide <https://www.rabbitmq.com/clustering.html>`_ for more information.
 Cluster Cleanup
-    Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone. To use this feature, you must not only enable it with this flag, **but also disable the "Cleanup Warn Only" flag**.
+    Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone. To use this feature, you must not only enable it with this flag, **but also disable the "Cleanup Warn Only" flag**. *Added in v0.5*
 
     **Note**: This is an experimental feature and should be used with caution.
 Cleanup Interval
-    If cluster cleanup is enabled, this is the interval that specifies how often to look for dead nodes to remove (in seconds).
+    If cluster cleanup is enabled, this is the interval that specifies how often to look for dead nodes to remove (in seconds). *Added in v0.5*
 Cleanup Warn Only
-    If set, the plugin will only warn about nodes that it would cleanup and will not perform any destructive actions on the cluster.
+    If set, the plugin will only warn about nodes that it would cleanup and will not perform any destructive actions on the cluster. *Added in v0.5*
 
 Settings Details
 ----------------
@@ -67,6 +67,6 @@ autocluster will register itself as a configured logger with RabbitMQ if no log 
       {log_levels, [{autocluster, debug}, {connection, info}]}
     ]}].
 
-Valid log levels are ``debug``, ``info``, ``warning``, and ``error``. For more
-information on configuring RabbitMQ logging, reference the ``log_levels`` key
-in the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html>`_.
+Valid log levels are ``debug``, ``info``, ``warning``, and ``error``. For more information on configuring RabbitMQ logging, reference the ``log_levels`` key in the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html>`_.
+
+Since v0.6 you can also set this value with the ``AUTOCLUSTER_LOG_LEVEL`` variable.
