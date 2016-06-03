@@ -15,7 +15,7 @@ Service Address
 Service Auto Address
     Use the hostname of the current machine for the service address when registering the service with Consul. This is useful when you are testing with a single Consul server instead of having an agent for every RabbitMQ node. If this is enabled, the hostname will automatically be appended to the service ID. *(optional) - Added in v0.5*
 Service Auto Address by NIC
-    Use the IP address of the specified network interface card (NIC) as the service address when registering with Consul. *(optional) - Added in v0.6*
+    Use the IP address of the specified network interface controller (NIC) as the service address when registering with Consul. *(optional) - Added in v0.6*
 Service Port
     Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. 
 
