@@ -11,6 +11,8 @@ Startup Delay
     To prevent a race condition when creating a new cluster for the first time, the startup delay performs a random sleep that should cause nodes to start in a slightly random offset from each other. The setting lets you control the maximum value for the startup delay.
 Failure Mode
     What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
+Log Level
+    In addition to being able to set the log level using RabbitMQ's ``log_levels`` configuration, you can also set the log level via an environment variable.
 Longname (FQDN) Support
     This is a RabbitMQ  environment variable setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. For more information about the ``RABBITMQ_USE_LONGNAME`` environment variable, see the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html#define-environment-variables>`_.
 Node Name
@@ -38,6 +40,8 @@ You are able to configure autocluster plugin via Environment Variables or in the
 | Startup Delay     | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``                |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
 | Failure Mode      | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore``           |
++-------------------+---------------------------+-------------------------+-------------+----------------------+
+| Log Level         | ``AUTOCLUSTER_LOG_LEVEL`` |                         | ``atom``    | ``info``             |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
 | Longname          | ``RABBITMQ_USE_LONGNAME`` |                         | ``bool``    | ``false``            |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
