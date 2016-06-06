@@ -139,3 +139,9 @@ packages:
 runcmd:
  - docker run -d --name rabbitmq --net=host -p 4369:4369 -p 5672:5672 -p 15672:15672 -p 25672:25672 gavinmroy/rabbitmq-autocluster
 ```
+
+Example with CloudFormation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+See [gavinmroy/alpine-rabbitmq-autocluster](https://github.com/gmr/alpine-rabbitmq-autocluster) for a working
+example of the plugin using a CloudFormation template that creates everything required for an Autoscaling Group based cluster.
+
