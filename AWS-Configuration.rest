@@ -99,7 +99,7 @@ The following configuration example enables the autoscaling based cluster discov
   {autocluster, [
     {backend, aws},
     {aws_autoscaling, true},
-    {aws_ec2_region: "us-west-2"}
+    {aws_ec2_region, "us-west-2"}
   ]}
 ].
 ```
@@ -113,8 +113,8 @@ For non-autoscaling group based clusters, the following configuration demonstrat
   ]},
   {autocluster, [
     {backend, aws},
-    {aws_ec2_tags: [{"region", "us-west-2"}, {"service", "rabbitmq"}]},
-    {aws_ec2_region: "us-east-1"},
+    {aws_ec2_tags, [{"region", "us-west-2"}, {"service", "rabbitmq"}]},
+    {aws_ec2_region, "us-east-1"},
     {aws_access_key, "AKIDEXAMPLE"},
     {aws_secret_key, "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"}
   ]}
