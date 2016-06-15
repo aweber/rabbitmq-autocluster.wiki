@@ -2,10 +2,12 @@ The rabbitmq-autocluster plugin clusters RabbitMQ nodes automatically using a pr
 
 The currently supported service discovery backends are:
 
-- [Amazon AWS EC2 Tags](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html)
-- [Amazon AWS Autoscaling Group Membership](https://aws.amazon.com/autoscaling/)
-- [Consul](http://consul.io)
-- A-Record based [DNS Round-robins](https://en.wikipedia.org/wiki/Round-robin_DNS)
-- [etcd2](https://coreos.com/etcd/docs/latest/)
+- [Amazon AWS EC2 Tags](/aweber/rabbitmq-autocluster/wiki/AWS%20Configuration)
+- [Amazon AWS Autoscaling Group Membership](/aweber/rabbitmq-autocluster/wiki/AWS%20Configuration)
+- [Consul](/aweber/rabbitmq-autocluster/wiki/Consul%20Configuration)
+- A-Record based [DNS Round-robins](/aweber/rabbitmq-autocluster/wiki/DNS%20Configuration)
+- [etcd2](/aweber/rabbitmq-autocluster/wiki/etcd%20Configuration)
 
-Check out the [Getting Started](/aweber/rabbitmq-autocluster/wiki/General%20Settings) page to learn about the initial configuration. Then consult the specific backend configuration pages. 
+Check out the [Getting Started](/aweber/rabbitmq-autocluster/wiki/General%20Settings) page to learn about the initial configuration. Then consult the specific backend configuration pages.
+
+**Note**: The autocluster plugin is not meant as an alternative to understanding how RabbitMQ clusters function. If you're new to RabbitMQ Clustering, the [official documentation](https://www.rabbitmq.com/clustering.html) is a good place to start before using the plugin.
