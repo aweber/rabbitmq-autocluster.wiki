@@ -10,4 +10,6 @@ The currently supported service discovery backends are:
 
 Check out the [Getting Started](/aweber/rabbitmq-autocluster/wiki/General%20Settings) page to learn about the initial configuration. Then consult the specific backend configuration pages.
 
+The documentation in this Wiki is a work in progress. If you find errors and would like to correct them, please do. If you would like to add tutorials or other helpful information, we welcome that as well.
+
 **Note**: The autocluster plugin is not meant as an alternative to understanding how RabbitMQ clusters function. If you're new to RabbitMQ Clustering, the [official documentation](https://www.rabbitmq.com/clustering.html) is a good place to start before using the plugin.
