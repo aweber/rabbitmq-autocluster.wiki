@@ -1,3 +1,5 @@
+The AWS backend for the autocluster supports two different node discovery, `Autoscaling Group <https://aws.amazon.com/autoscaling/>`_ membership and `EC2 tags <http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html>`_.
+
 The following settings impact the behavior of the AWS backend. See the AWS API Credentials section below for additional settings.
 
 Autoscaling
@@ -144,4 +146,3 @@ Example with CloudFormation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 See `gavinmroy/alpine-rabbitmq-autocluster <https://github.com/gmr/alpine-rabbitmq-autocluster>`_ for a working
 example of the plugin using a CloudFormation template that creates everything required for an Autoscaling Group based cluster.
-
