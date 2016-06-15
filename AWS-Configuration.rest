@@ -7,7 +7,7 @@ Autoscaling
 EC2 Tags
     Filter the cluster node list with the specified tags. Use a comma delimiter for multiple tags when specifying as an environment variable.
 
-*NOTE*: If this is your first time setting up RabbitMQ with the autoscaling cluster and are doing so for R&D purposes, you may want to check out the `gavinmroy/alpine-rabbitmq-autocluster <https://github.com/gmr/alpine-rabbitmq-autocluster>`_ Docker Image repository for a working example of the plugin using a CloudFormation template that creates everything required for an Autoscaling Group based cluster.
+**NOTE**: If this is your first time setting up RabbitMQ with the autoscaling cluster and are doing so for R&D purposes, you may want to check out the `gavinmroy/alpine-rabbitmq-autocluster <https://github.com/gmr/alpine-rabbitmq-autocluster>`_ Docker Image repository for a working example of the plugin using a CloudFormation template that creates everything required for an Autoscaling Group based cluster.
 
 Details
 ~~~~~~~ 
