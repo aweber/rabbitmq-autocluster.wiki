@@ -1,4 +1,6 @@
-The following settings apply to the etcd backend only:
+The following settings apply to the `etcd <https://coreos.com/etcd/docs/latest/>`_ backend only:
+
+**NOTE** The etcd backend only supports etcd v2.
 
 **etcd URL Scheme**
 
