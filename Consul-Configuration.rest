@@ -1,4 +1,4 @@
-The following settings impact the configuration of the [Consul](http://consul.io) backend for the autocluster plugin:
+The following settings impact the configuration of the `Consul <http://consul.io>`_ backend for the autocluster plugin:
 
 Consul Scheme
     The URI scheme to use when connecting to Consul
