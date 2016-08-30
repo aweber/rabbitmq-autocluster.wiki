@@ -20,7 +20,7 @@ Node Name
 Node Type
     Define the type of node to join the cluster as. One of ``disc`` or ``ram``. See the `RabbitMQ Clustering Guide <https://www.rabbitmq.com/clustering.html>`_ for more information.
 Cluster Cleanup
-    Enables a periodic check that removes that any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone. To use this feature, you must not only enable it with this flag, **but also disable the "Cleanup Warn Only" flag**. *Added in v0.5*
+    Enables a periodic check that removes any nodes that are not alive in the cluster and no longer listed in the service discovery list. This is a destructive action that removes nodes from the cluster. Nodes that are flapping and removed will be re-added as if they were coming in new and their database, including any persisted messages will be gone. To use this feature, you must not only enable it with this flag, **but also disable the "Cleanup Warn Only" flag**. *Added in v0.5*
 
     **Note**: This is an experimental feature and should be used with caution.
 Cleanup Interval
