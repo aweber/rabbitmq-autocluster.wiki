@@ -12,7 +12,7 @@ Startup Delay
 Failure Mode
     What behavior to use when the node fails to cluster with an existing RabbitMQ cluster or during initialization of the autocluster plugin. The two valid options are ``ignore`` and ``stop``.
 Log Level
-    In addition to being able to set the log level using RabbitMQ's ``log_levels`` configuration, you can also set the log level via an environment variable. *Added in v0.6*
+    Prior to *v0.6*, log level can be set using RabbitMQ's ``log_levels`` configuration - as described at the end of this page. Starting with *v0.6* you can set the log level via the environment variable ``AUTOCLUSTER_LOG_LEVEL`` or the ``autocluster_log_level`` setting of the ``autocluster`` application.
 Longname (FQDN) Support
     This is a RabbitMQ  environment variable setting that is used by the autocluster plugin as well. When set to ``true`` this will cause RabbitMQ **and the** autocluster plugin to use fully qualified names to identify nodes. For more information about the ``RABBITMQ_USE_LONGNAME`` environment variable, see the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html#define-environment-variables>`_.
 Node Name
@@ -32,32 +32,34 @@ Settings Details
 ----------------
 You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
 
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Setting           | Environment Variable      | Setting Key             | Type        | Default              |
-+===================+===========================+=========================+=============+======================+
-| Backend Type      | ``AUTOCLUSTER_TYPE``      | ``backend``             | ``atom``    | ``unconfigured``     |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Startup Delay     | ``AUTOCLUSTER_DELAY``     | ``startup_delay``       | ``integer`` | ``5``                |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Failure Mode      | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure`` | ``atom``    | ``ignore``           |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Log Level         | ``AUTOCLUSTER_LOG_LEVEL`` |                         | ``atom``    | ``info``             |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Longname          | ``RABBITMQ_USE_LONGNAME`` |                         | ``bool``    | ``false``            |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Node Name         | ``RABBITMQ_NODENAME``     |                         | ``string``  | ``rabbit@$HOSTNAME`` |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Node Type         | ``RABBITMQ_NODE_TYPE``    | ``node_type``           | ``atom``    | ``disc``             |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Cluster Cleanup   | ``AUTOCLUSTER_CLEANUP``   | ``cluster_cleanup``     | ``bool``    | ``false``            |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
-| Cleanup Interval  | ``CLEANUP_INTERVAL``      | ``cleanup_interval``    | ``integer`` | ``60``               |
-+-------------------+---------------------------+-------------------------+-------------+----------------------+
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Setting           | Environment Variable      | Setting Key               | Type        | Default              |
++===================+===========================+===========================+=============+======================+
+| Backend Type      | ``AUTOCLUSTER_TYPE``      | ``backend``               | ``atom``    | ``unconfigured``     |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Startup Delay     | ``AUTOCLUSTER_DELAY``     | ``startup_delay``         | ``integer`` | ``5``                |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Failure Mode      | ``AUTOCLUSTER_FAILURE``   | ``autocluster_failure``   | ``atom``    | ``ignore``           |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Log Level         | ``AUTOCLUSTER_LOG_LEVEL`` | ``autocluster_log_level`` | ``atom``    | ``info``             |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Longname          | ``RABBITMQ_USE_LONGNAME`` |                           | ``bool``    | ``false``            |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Node Name         | ``RABBITMQ_NODENAME``     |                           | ``string``  | ``rabbit@$HOSTNAME`` |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Node Type         | ``RABBITMQ_NODE_TYPE``    | ``node_type``             | ``atom``    | ``disc``             |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Cluster Cleanup   | ``AUTOCLUSTER_CLEANUP``   | ``cluster_cleanup``       | ``bool``    | ``false``            |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
+| Cleanup Interval  | ``CLEANUP_INTERVAL``      | ``cleanup_interval``      | ``integer`` | ``60``               |
++-------------------+---------------------------+---------------------------+-------------+----------------------+
 | Cleanup Warn Only | ``CLEANUP_WARN_ONLY``     | ``cleanup_warn_only``   | ``bool``    | ``true``             |
 +-------------------+---------------------------+-------------------------+-------------+----------------------+
 
-Logging Configuration
----------------------
+Logging Configuration prior to *v0.6*
+-------------------------------------
+
+This is the only way to enable debug logging for the plugin for version prior v0.6. Since v0.6 it's no longer effective, you should use ``AUTOCLUSTER_LOG_LEVEL`` environment variable or ``autocluster_log_level`` setting.
 
 autocluster will register itself as a configured logger with RabbitMQ if no log configuration for it exists. To configure logging for the plugin, you add it to the ``rabbit`` ``log_levels`` configuration like so:
 
@@ -68,5 +70,3 @@ autocluster will register itself as a configured logger with RabbitMQ if no log 
     ]}].
 
 Valid log levels are ``debug``, ``info``, ``warning``, and ``error``. For more information on configuring RabbitMQ logging, reference the ``log_levels`` key in the `RabbitMQ documentation <https://www.rabbitmq.com/configure.html>`_.
-
-Since v0.6 you can also set this value with the ``AUTOCLUSTER_LOG_LEVEL`` variable.
