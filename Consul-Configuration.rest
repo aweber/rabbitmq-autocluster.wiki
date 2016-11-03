@@ -57,6 +57,7 @@ Example rabbitmq.config
 
     [{autocluster,
       [
+        {backend, consul},
         {consul_host, "localhost"},
         {consul_port, 8500},
         {consul_acl_token, "example-acl-token"},
