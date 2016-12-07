@@ -90,3 +90,9 @@ K8S Service Name
 +----------------------+------------------------+
 | Default Value        | ``rabbitmq``           |
 +----------------------+------------------------+
+
+
+Kubernetes Setup
+~~~~~~~~~~~~~~~~
+
+In order for this plugin to work, your nodes need to use FQDN. i.e. set ``RABBITMQ_USE_LONGNAME=true`` in your pod
