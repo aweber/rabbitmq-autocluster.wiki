@@ -5,5 +5,6 @@
   - [Consul](Consul Configuration)
   - [DNS](DNS Configuration)
   - [etcd](etcd Configuration)
+  - [k8s](k8s Configuration)
 - [Development](Development-Environment)
 - Roadmap
