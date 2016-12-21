@@ -1,5 +1,5 @@
 Configuration for the plugin can be set in two places: operating system environment variables
-or the ``rabbitmq.config`` file under the ``autocluster`` stanza.
+or the ``rabbitmq.config`` file under the ``autocluster`` stanza. 
 
 Available Settings
 ------------------
@@ -30,7 +30,11 @@ Cleanup Warn Only
 
 Settings Details
 ----------------
-You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
+You are able to configure autocluster plugin via Environment Variables or in the `rabbitmq.config <https://www.rabbitmq.com/configure.html#configuration-file>`_ file. 
+
+ **Note**: RabbitMQ reads its own config file with environment variables - ``rabbitmq-env.conf``, but you can't easily reuse it for ``autocluster`` configuration. If you absolutely want to do it, you should use ``export VAR_NAME=var_value`` instead of a plain assignment to ``VAR_NAME``.
+
+The following chart details each general setting, with the environment variable name, ``rabbitmq.config`` setting key and data type, and the default value if there is one.
 
 +-------------------+---------------------------+---------------------------+-------------+----------------------+
 | Setting           | Environment Variable      | Setting Key               | Type        | Default              |
