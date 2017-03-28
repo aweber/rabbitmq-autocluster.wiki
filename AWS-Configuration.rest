@@ -17,7 +17,7 @@ Details
 +======================+=====================+================+===========+
 | ``AWS_AUTOSCALING``  | ``aws_autoscaling`` | ``atom``       | ``false`` |
 +----------------------+---------------------+----------------+-----------+
-| ``AWS_EC2_TAGS``     | ``aws_ec2_tags``    | ``[string()]`` |           |
+| ``AWS_EC2_TAGS``     | ``aws_ec2_tags``    | ``string()``   |           |
 +----------------------+---------------------+----------------+-----------+
 
 Notes
@@ -123,6 +123,11 @@ For non-autoscaling group based clusters, the following configuration demonstrat
     {aws_secret_key, "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"}
   ]}
 ].
+```
+
+When using environment variables, the tags must be provided in JSON format:
+```
+AWS_EC2_TAGS="{\"region\": \"us-west-2\",\"service\": \"rabbitmq\"}"
 ```
 
 Example Cloud-Init
