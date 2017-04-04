@@ -17,9 +17,13 @@ Service Auto Address
 Service Auto Address by NIC
     Use the IP address of the specified network interface controller (NIC) as the service address when registering with Consul. *(optional) - Added in v0.6*
 Service Port
-    Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration. 
+    Used to set a port for the service in Consul, allowing for the automatic clustering service registration to double as a general RabbitMQ service registration.
 
     **Note**: Set the ``CONSUL_SVC_PORT`` to an empty value to disable port announcement and health checking.  For example: ``CONSUL_SVC_PORT=""``
+Consul Use Longname
+    When node names are registered with Consul, instead of FQDN's addresses, this option allows to append `.node.<consul_domain>` to the node names retrieved from Consul.
+Consul Domain
+    The domain name appended when Consul longnames are used.
 Service TTL
     Used to specify the Consul health check TTL interval that is used to let Consul know that RabbitMQ is alive an healthy.
     
@@ -49,6 +53,10 @@ Configuration Details
 | Service Port          | ``CONSUL_SVC_PORT``       | ``consul_svc_port``        | ``integer`` | ``5672``      |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 | Service TTL           | ``CONSUL_SVC_TTL``        | ``consul_svc_ttl``         | ``integer`` | ``30``        |
++-----------------------+---------------------------+----------------------------+-------------+---------------+
+| Consul Use Longname   | ``CONSUL_USE_LONGNAME``   | ``consul_use_longname``    | ``boolean`` | ``false``     |
++-----------------------+---------------------------+----------------------------+-------------+---------------+
+| Consul Domain         | ``CONSUL_DOMAIN``         | ``consul_domain``          | ``string``  | ``consul``    |
 +-----------------------+---------------------------+----------------------------+-------------+---------------+
 
 Example rabbitmq.config
